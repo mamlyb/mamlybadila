@@ -59,11 +59,6 @@
   color: #f4f1ea;
 }
 
-.project-popover[data-hover-preview] {
-  inset: auto;
-  margin: 0;
-}
-
 .project-popover-heading {
   display: flex;
   align-items: flex-start;
