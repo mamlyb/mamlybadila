@@ -60,7 +60,7 @@ if (projectDrawer) {
 
       let visible = 0;
       for (const card of cards) {
-        card.hidden = filter.dataset.topic !== "all" && card.dataset.topic !== filter.dataset.topic;
+        card.hidden = filter.dataset.topic !== "all" && !card.dataset.topic.split(/\s+/).includes(filter.dataset.topic);
         visible += Number(!card.hidden);
       }
 
