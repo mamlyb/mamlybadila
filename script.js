@@ -80,8 +80,16 @@ if (projectDrawer) {
     projectDrawer.showModal();
     projectDrawer.scrollTop = 0;
   });
+}
 
-  projectDrawer.addEventListener("click", event => {
-    if (event.target === projectDrawer) projectDrawer.close();
+const memoireDrawer = document.querySelector("#memoire-dialog");
+document.querySelector("#open-memoire")?.addEventListener("click", () => {
+  memoireDrawer.showModal();
+  memoireDrawer.scrollTop = 0;
+});
+
+for (const drawer of document.querySelectorAll(".project-drawer")) {
+  drawer.addEventListener("click", event => {
+    if (event.target === drawer) drawer.close();
   });
 }

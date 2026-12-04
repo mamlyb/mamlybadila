@@ -238,3 +238,45 @@ body:has(.project-drawer[open]) {
 @media (max-width: 700px) {
   #realisations .projects { grid-template-columns: 1fr; }
 }
+
+
+/* Fiche du mémoire */
+.publication-details {
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.publication-details:focus-visible {
+  outline: 2px solid #f0d299;
+  outline-offset: 4px;
+}
+
+#memoire-dialog .project-drawer-content > p {
+  margin-bottom: 1.15rem;
+}
+
+.memoire-simulation {
+  width: 100%;
+  margin: .9rem 0;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.memoire-simulation caption {
+  margin-bottom: .35rem;
+  color: #cbd3df;
+  font-size: .85rem;
+  text-align: left;
+}
+
+.memoire-simulation th,
+.memoire-simulation td {
+  padding: .4rem .5rem;
+  border-bottom: 1px solid #526075;
+}
+
+.memoire-simulation td {
+  color: #f0d299;
+  font-weight: 700;
+}
