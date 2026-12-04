@@ -42,3 +42,46 @@ const motionStyle=document.createElement('style');motionStyle.textContent=`
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 `;document.head.appendChild(motionStyle);
 const header=document.querySelector('.site-header');const portrait=document.querySelector('.hero-card');window.addEventListener('scroll',()=>header?.classList.toggle('scrolled',window.scrollY>40),{passive:true});if(portrait&&matchMedia('(pointer:fine)').matches){portrait.addEventListener('mousemove',e=>{const r=portrait.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;portrait.style.transform=`perspective(900px) rotateY(${x*4}deg) rotateX(${-y*4}deg)`});portrait.addEventListener('mouseleave',()=>portrait.style.transform='')}
+
+
+// Filtres et fiches latérales des réalisations.
+const projectSection = document.querySelector("#realisations");
+const projectDrawer = projectSection?.querySelector(".project-drawer");
+if (projectDrawer) {
+  const filters = [...projectSection.querySelectorAll(".project-filters button")];
+  const cards = [...projectSection.querySelectorAll(".project-card")];
+  const counter = projectSection.querySelector(".project-count");
+
+  for (const filter of filters) {
+    filter.addEventListener("click", () => {
+      for (const button of filters) {
+        button.setAttribute("aria-pressed", String(button === filter));
+      }
+
+      let visible = 0;
+      for (const card of cards) {
+        card.hidden = filter.dataset.topic !== "all" && card.dataset.topic !== filter.dataset.topic;
+        visible += Number(!card.hidden);
+      }
+
+      counter.textContent = `${visible} réalisation${visible > 1 ? "s" : ""}`;
+    });
+  }
+
+  projectSection.querySelector(".projects").addEventListener("click", event => {
+    const trigger = event.target.closest(".project-details-trigger");
+    if (!trigger) return;
+
+    const card = trigger.closest(".project-card");
+    const template = document.getElementById(trigger.dataset.project);
+    projectDrawer.querySelector(".project-drawer-category").textContent = card.querySelector("small").textContent;
+    projectDrawer.querySelector("h2").textContent = card.querySelector("h3").textContent;
+    projectDrawer.querySelector(".project-drawer-content").replaceChildren(template.content.cloneNode(true));
+    projectDrawer.showModal();
+    projectDrawer.scrollTop = 0;
+  });
+
+  projectDrawer.addEventListener("click", event => {
+    if (event.target === projectDrawer) projectDrawer.close();
+  });
+}
